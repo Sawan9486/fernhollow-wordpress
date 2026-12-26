@@ -1,0 +1,9 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"preferredVersions": { "php": "8.3", "wp": "7.2" },
+	"steps": [
+		{ "step": "activateTheme", "themeFolderName": "fernhollow" },
+		{ "step": "activatePlugin", "pluginPath": "fernhollow-clinic/fernhollow-clinic.php" },
+		{ "step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; require '/demo/seed.php';" }
+	]
+}

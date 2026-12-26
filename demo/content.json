@@ -1,0 +1,312 @@
+{
+	"services": [
+		{
+			"slug": "new-patient-exam",
+			"group": "Check-ups",
+			"name": "New patient exam",
+			"summary": "A full check of your teeth, gums and bite, with X-rays if you need them.",
+			"from": 185,
+			"time": "60 min",
+			"insuranceCovers": "Yes",
+			"photo": "notebook",
+			"whatItIs": "Your first visit is an hour with one dentist. We look at every tooth, your gums and how your teeth meet when you bite. Then we tell you what we found, in plain words.",
+			"whatHappens": [
+				"We go through your health history with you, in private.",
+				"We check your teeth, gums and bite, and say what we see as we go.",
+				"If we need X-rays to see inside a tooth or the bone, we tell you why first.",
+				"We sit you up, show you the pictures and answer your questions."
+			],
+			"afterwards": "You go home with a written plan. It says what needs doing, what can wait, and what each step costs. There’s no need to decide anything on the day.",
+			"cost": "The starting price is for the exam itself. X-rays are extra if you need them, and we’ll tell you the price before we take any.",
+			"photoFocus": [
+				0.5,
+				0.5
+			]
+		},
+		{
+			"slug": "cleaning-and-check-up",
+			"group": "Check-ups",
+			"name": "Cleaning and check-up",
+			"summary": "A hygienist cleans and polishes, then a dentist checks for anything new.",
+			"from": 210,
+			"time": "45 to 60 min",
+			"insuranceCovers": "Yes",
+			"photo": "toothbrush",
+			"whatItIs": "Even careful brushing misses some spots. What’s left hardens into tartar (a crust that a brush can’t shift). A cleaning takes it off before it bothers your gums.",
+			"whatHappens": [
+				"The hygienist checks your gums and asks if anything has changed.",
+				"They remove the tartar, a few teeth at a time. Tell them to stop whenever you like.",
+				"They polish your teeth and floss between them.",
+				"A dentist looks over everything and tells you if there’s anything new."
+			],
+			"afterwards": "Your gums may feel tender for a day. You can eat and drink straight away. We’ll suggest when to come back, based on your mouth and not a fixed rule.",
+			"cost": "The starting price is for the cleaning and the check together. It costs more if it’s been a while and the cleaning takes longer. We’ll say so before we start.",
+			"photoFocus": [
+				0.5,
+				0.6
+			]
+		},
+		{
+			"slug": "emergency-visit",
+			"phoneFirst": true,
+			"group": "Check-ups",
+			"name": "Emergency visit",
+			"summary": "Same-day or next-day visit for pain, a broken tooth or swelling.",
+			"from": 120,
+			"time": "30 min",
+			"insuranceCovers": "Partly",
+			"photo": "telephone",
+			"whatItIs": "A short visit to find out what’s wrong and get you comfortable. Call us for this one. Don’t use the form, because we want to talk to you today.",
+			"whatHappens": [
+				"You call (416) 555-0142. Aoife asks a few questions and finds you a time.",
+				"We look at the tooth that hurts, with an X-ray if we need one.",
+				"We deal with the pain first. We’ll numb the area and check in with you.",
+				"We tell you what the proper repair is, and what it costs."
+			],
+			"whatHappensNote": "If your face is swelling fast, or it’s hard to breathe or swallow, don’t wait for us. Call 911 or go to a hospital emergency department.",
+			"afterwards": "Some problems are fixed in one visit. Others need a second, longer one. We’ll book it before you leave so you’re not left guessing.",
+			"cost": "The starting price is for the visit and the exam. Any treatment is extra, and we’ll agree the price with you before we do it.",
+			"photoFocus": [
+				0.5,
+				0.28
+			]
+		},
+		{
+			"slug": "fillings",
+			"group": "Fixing teeth",
+			"name": "Tooth-coloured fillings",
+			"summary": "Repairs a cavity with a filling that matches your tooth.",
+			"from": 165,
+			"time": "30 to 60 min",
+			"insuranceCovers": "Partly",
+			"photo": "mended-plates",
+			"whatItIs": "A cavity is a small hole made by decay. Left alone, it grows. We clean out the soft part and fill the gap with a resin (a strong, tooth-coloured paste that sets hard).",
+			"whatHappens": [
+				"We numb the area and check in with you before we begin.",
+				"We remove the decay and keep as much of your tooth as we can.",
+				"We build the filling up in thin layers and set each one with a small light.",
+				"You bite down, we smooth any high spots, and it’s ready to use."
+			],
+			"afterwards": "You’ll be numb for two or three hours, so be careful with hot drinks. The tooth may notice cold for a week or so. If your bite feels off, call us. It’s a five-minute fix.",
+			"cost": "The starting price is for a small filling. Bigger ones cost more, because they take more time and material. The price is on your plan before you book.",
+			"photoFocus": [
+				0.4,
+				0.6
+			]
+		},
+		{
+			"slug": "root-canal",
+			"group": "Fixing teeth",
+			"name": "Root canal treatment",
+			"summary": "Removes infection from inside a tooth so you can keep it.",
+			"from": 750,
+			"time": "60 to 90 min",
+			"insuranceCovers": "Partly",
+			"photo": "armchair",
+			"whatItIs": "Inside each tooth is soft tissue with nerves and blood vessels. If it gets infected, it hurts, and the infection can spread. A root canal cleans out the infected tissue and seals the tooth.",
+			"whatHappens": [
+				"We numb the tooth and check you can’t feel it.",
+				"We place a small rubber sheet to keep the tooth dry.",
+				"We clean and shape the inside, then fill and seal it."
+			],
+			"whatHappensNote": "Most people say it feels like a long filling.",
+			"afterwards": "The tooth may be tender for a few days. Ibuprofen or acetaminophen usually helps. Most back teeth need a crown afterwards to stop them cracking.",
+			"cost": "The starting price is for a front tooth. Back teeth have more canals and cost more. We’ll give you a written estimate first.",
+			"photoFocus": [
+				0.5,
+				0.64
+			]
+		},
+		{
+			"slug": "crowns",
+			"group": "Fixing teeth",
+			"name": "Crowns",
+			"summary": "A cap that protects a cracked or heavily filled tooth.",
+			"from": 1250,
+			"time": "Two visits",
+			"insuranceCovers": "Partly",
+			"photo": "porcelain",
+			"whatItIs": "A crown is a cap that covers the whole tooth, down to the gum. It holds a weak tooth together, so you can chew on it again. Ours are ceramic, matched to the teeth beside it.",
+			"whatHappens": [
+				"First visit: we numb the tooth, shape it, and take a mould.",
+				"You leave with a temporary crown while the real one is made.",
+				"Second visit, about two weeks later: we try the new crown and check the colour with you.",
+				"When you’re happy with it, we cement it in place."
+			],
+			"afterwards": "Go easy on sticky food while you have the temporary one. The new crown may feel odd for a few days. Then look after it like any other tooth.",
+			"cost": "The starting price is for one crown, both visits included. If it’s over $1,000 you can spread the cost. Ask Jun about payment plans.",
+			"photoFocus": [
+				0.5,
+				0.55
+			]
+		},
+		{
+			"slug": "whitening",
+			"group": "Cosmetic",
+			"name": "Take-home whitening",
+			"summary": "Custom trays and gel you use at home for two weeks.",
+			"from": 395,
+			"time": "Two short visits",
+			"insuranceCovers": "No",
+			"photo": "linen-curtain",
+			"whatItIs": "A gel that lifts coffee, tea and age stains, worn in thin trays made for your teeth. It works slowly, at home, while you do something else.",
+			"whatHappens": [
+				"We check your teeth and gums first. Whitening isn’t right for everyone, and we’ll say so.",
+				"We take a mould and make your trays.",
+				"You come back to try them on, and we show you how much gel to use.",
+				"You wear them at home each day for two weeks."
+			],
+			"afterwards": "Your teeth may be sensitive to cold while you’re doing it. Skip a day if they are. It doesn’t change the colour of fillings or crowns. Keep the trays for a top-up.",
+			"cost": "The starting price is for the trays, the gel and both visits. Insurance doesn’t cover whitening.",
+			"photoFocus": [
+				0.5,
+				0.5
+			]
+		},
+		{
+			"slug": "childrens-check-up",
+			"group": "Children",
+			"name": "Children’s check-up",
+			"summary": "A gentle check, a clean and a ride in the chair. First visit by age one.",
+			"from": 95,
+			"time": "30 min",
+			"insuranceCovers": "Yes",
+			"photo": "wooden-boats",
+			"whatItIs": "A short, friendly visit, so the clinic feels normal long before anything needs fixing. Bring them by their first birthday, even if there are only two teeth to look at.",
+			"whatHappens": [
+				"Your child meets Dr. Sam and has a ride in the chair. Little ones can sit on your lap.",
+				"He counts their teeth out loud and shows them in a mirror.",
+				"If they’re happy, we give their teeth a quick clean.",
+				"We tell you what we saw, and answer your questions about brushing, thumbs and juice."
+			],
+			"whatHappensNote": "If today isn’t the day, that’s fine. We’ll stop and try again next time.",
+			"afterwards": "They can eat and play as usual. Most children come back every six months. If you’re booking for the whole family, we’ll try to see you back to back.",
+			"cost": "The starting price is for the check and the clean. Many families can use the Canadian Dental Care Plan for this.",
+			"photoFocus": [
+				0.6,
+				0.6
+			]
+		}
+	],
+	"photos": {
+		"sunlit-wall": {
+			"file": "sunlit-wall.jpg",
+			"alt": "An orange chair against a pale wall, with squares of low sun falling across it.",
+			"photographer": "Bree Anne",
+			"source": "https://unsplash.com/photos/mhdDo2ndw2s",
+			"usedOn": "Home"
+		},
+		"treatment-room": {
+			"file": "treatment-room.jpg",
+			"alt": "A treatment room with an orange dental chair, a wooden door, white cupboards and sun across the floor.",
+			"photographer": "Atikah Akhtar",
+			"source": "https://unsplash.com/photos/XJptUS8nbhs",
+			"usedOn": "Home, Team"
+		},
+		"waiting-corner": {
+			"file": "waiting-corner.jpg",
+			"alt": "A young olive tree in a pot beside a black chair, with leaf shadows on a white wall.",
+			"photographer": "Amy Vosters",
+			"source": "https://unsplash.com/photos/pxOQ-P97sA8",
+			"usedOn": "Home, Team, New patients"
+		},
+		"tea": {
+			"file": "tea.jpg",
+			"alt": "A glass cup of tea on a wooden coaster, with stripes of sun across the table.",
+			"photographer": "Luke Oslizlo",
+			"source": "https://unsplash.com/photos/eCo4KaFd_jQ",
+			"usedOn": "Home"
+		},
+		"street-in-autumn": {
+			"file": "street-in-autumn.jpg",
+			"alt": "Two people walking down a Toronto side street under yellow autumn trees.",
+			"photographer": "Anurag Jamwal",
+			"source": "https://unsplash.com/photos/faR1gf1_PXk",
+			"usedOn": "Home"
+		},
+		"school-crossing": {
+			"file": "school-crossing.jpg",
+			"alt": "Three children with backpacks, seen from behind, on a crosswalk in front of a red building and autumn trees.",
+			"photographer": "Jon Torres",
+			"source": "https://unsplash.com/photos/87vdG-A3P4g",
+			"usedOn": "New patients"
+		},
+		"front-counter": {
+			"file": "front-counter.jpg",
+			"alt": "A leafy plant in a white pot on a sunny counter, between a brick pillar and tall black-framed windows.",
+			"photographer": "Khanh Do",
+			"source": "https://unsplash.com/photos/syV6CtdJjHw",
+			"usedOn": "Team"
+		},
+		"houses": {
+			"file": "houses.jpg",
+			"alt": "A row of brick houses in Toronto behind a lawn and autumn trees.",
+			"photographer": "Jason Ng",
+			"source": "https://unsplash.com/photos/WJZjjEaLxuk",
+			"usedOn": "Visit"
+		},
+		"bicycle": {
+			"file": "bicycle.jpg",
+			"alt": "A dark green bicycle hanging on a brick wall with ivy growing over it.",
+			"photographer": "Meri Vasilevski",
+			"source": "https://unsplash.com/photos/n67OEvutlJg",
+			"usedOn": "Visit"
+		},
+		"toothbrush": {
+			"file": "toothbrush.jpg",
+			"alt": "A bamboo toothbrush leaning in a small wooden holder.",
+			"photographer": "Raghavendra V. Konkathi",
+			"source": "https://unsplash.com/photos/pQUkIH-Nx0M",
+			"usedOn": "Services, Cleaning"
+		},
+		"notebook": {
+			"file": "notebook.jpg",
+			"alt": "A brown notebook, a pen and a mug of coffee on a round wooden table in striped sunlight.",
+			"photographer": "Andres Molina",
+			"source": "https://unsplash.com/photos/8CGOX7oSMbI",
+			"usedOn": "New patient exam"
+		},
+		"telephone": {
+			"file": "telephone.jpg",
+			"alt": "A yellow dial telephone on a wooden side table.",
+			"photographer": "Annie Spratt",
+			"source": "https://unsplash.com/photos/cZkFw06aX_8",
+			"usedOn": "Emergency visit"
+		},
+		"mended-plates": {
+			"file": "mended-plates.jpg",
+			"alt": "Old china plates and bowls whose cracks have been mended with gold.",
+			"photographer": "Stephen Pontes",
+			"source": "https://unsplash.com/photos/lifThcZxg3I",
+			"usedOn": "Fillings"
+		},
+		"armchair": {
+			"file": "armchair.jpg",
+			"alt": "A soft cream armchair with a green blanket, beside dried flowers in a glass jar, in a patch of sun.",
+			"photographer": "Olena Bohovyk",
+			"source": "https://unsplash.com/photos/yZgR892POcY",
+			"usedOn": "Root canal treatment"
+		},
+		"porcelain": {
+			"file": "porcelain.jpg",
+			"alt": "Cream ceramic bowls in two neat stacks on a wooden shelf.",
+			"photographer": "Andrew Valdivia",
+			"source": "https://unsplash.com/photos/f0DVSMW5Pxg",
+			"usedOn": "Crowns"
+		},
+		"linen-curtain": {
+			"file": "linen-curtain.jpg",
+			"alt": "The shadow of a leaf on a pale linen curtain with the sun behind it.",
+			"photographer": "Saad Ahmad",
+			"source": "https://unsplash.com/photos/3VSa5sbvdpc",
+			"usedOn": "Whitening"
+		},
+		"wooden-boats": {
+			"file": "wooden-boats.jpg",
+			"alt": "A row of small wooden toy boats on wheels, with cloth sails and round-headed sailors.",
+			"photographer": "Baby Natur",
+			"source": "https://unsplash.com/photos/Hld-gd-WN7k",
+			"usedOn": "Children’s check-up"
+		}
+	}
+}
