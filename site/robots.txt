@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fernhollow-wordpress.vercel.app/sitemap.xml
