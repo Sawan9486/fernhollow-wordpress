@@ -1,0 +1,402 @@
+/*
+ * The request form. Colours come from the theme, with the Fernhollow ones to fall
+ * back on. Widths where it changes: 560px.
+ */
+.wp-block-fernhollow-request-form {
+	--fh-ink: var(--wp--preset--color--ink, #2a2521);
+	--fh-muted: var(--wp--preset--color--ink-muted, #5e554d);
+	--fh-paper: var(--wp--preset--color--oat, #f7f2ea);
+	--fh-blush: var(--wp--preset--color--blush, #f5e1d6);
+	--fh-pine: var(--wp--preset--color--pine, #2f5b4f);
+	--fh-border: var(--wp--preset--color--field-border, #8a7f73);
+	--fh-error: var(--wp--preset--color--error, #a3362a);
+	--fh-focus: var(--wp--preset--color--focus, #a84a24);
+	--fh-display: var(--wp--preset--font-family--display, serif);
+	scroll-margin-top: 24px;
+}
+
+.wp-block-fernhollow-request-form :is(h2, p, ul, fieldset, legend, section, form) {
+	margin: 0;
+}
+
+.fernhollow-form__demo {
+	padding: 16px 24px;
+	border-radius: 12px;
+	background: var(--fh-blush);
+}
+
+.wp-block-fernhollow-request-form form {
+	display: grid;
+	gap: 48px;
+	margin-top: 32px;
+}
+
+.wp-block-fernhollow-request-form section {
+	display: grid;
+	gap: 24px;
+	min-width: 0;
+}
+
+.wp-block-fernhollow-request-form section > h2 {
+	font-size: 22px;
+	line-height: 1.45;
+}
+
+.fernhollow-form__field,
+.wp-block-fernhollow-request-form fieldset {
+	min-width: 0;
+	padding: 0;
+	border: 0;
+}
+
+.fernhollow-form__field > label,
+.wp-block-fernhollow-request-form legend {
+	display: block;
+	margin-bottom: 8px;
+	padding: 0;
+	font-size: 16px;
+	font-weight: 500;
+	line-height: 1.5;
+}
+
+.fernhollow-form__field :is(input, select, textarea) {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	margin: 0;
+	padding: 0 16px;
+	border: 1.5px solid var(--fh-border);
+	border-radius: 10px;
+	background: var(--fh-paper);
+	color: var(--fh-ink);
+	font: inherit;
+	line-height: 1.55;
+	transition: border-color 200ms;
+}
+
+.fernhollow-form__field :is(input, select) {
+	height: 56px;
+}
+
+.fernhollow-form__field textarea {
+	padding-block: 12px;
+	resize: vertical;
+}
+
+.fernhollow-form__field select {
+	padding-right: 48px;
+	appearance: none;
+	text-overflow: ellipsis;
+}
+
+.fernhollow-form__select {
+	position: relative;
+	display: block;
+}
+
+.fernhollow-form__select::after {
+	content: "";
+	position: absolute;
+	top: calc(50% - 10px);
+	right: 16px;
+	width: 20px;
+	height: 20px;
+	background: var(--fh-ink);
+	mask: url("icons/caret-down.svg") center / contain no-repeat;
+	pointer-events: none;
+}
+
+.fernhollow-form__field :is(input, select, textarea):hover {
+	border-color: var(--fh-ink);
+}
+
+.wp-block-fernhollow-request-form :is(input, select, textarea, button, a):focus-visible {
+	outline: 3px solid var(--fh-focus);
+	outline-offset: 2px;
+}
+
+.fernhollow-form__field [aria-invalid] {
+	border-color: var(--fh-error);
+}
+
+.fernhollow-form__hint {
+	color: var(--fh-muted);
+}
+
+:is(.fernhollow-form__field, fieldset) > .fernhollow-form__hint {
+	margin-top: 8px;
+	font-size: 16px;
+	line-height: 1.5;
+}
+
+.wp-block-fernhollow-request-form .fernhollow-form__error {
+	position: relative;
+	margin-top: 8px;
+	padding-left: 28px;
+	color: var(--fh-error);
+	font-size: 16px;
+	line-height: 1.5;
+}
+
+.fernhollow-form__error::before {
+	content: "";
+	position: absolute;
+	top: 2px;
+	left: 0;
+	width: 20px;
+	height: 20px;
+	background: currentColor;
+	mask: url("icons/warning-circle.svg") center / contain no-repeat;
+}
+
+/* Tiles and rows. The real box or button fills the tile, so it takes every press. */
+.fernhollow-form__tiles {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 8px;
+}
+
+.fernhollow-form__rows {
+	display: grid;
+	gap: 8px;
+}
+
+:is(.fernhollow-form__tiles, .fernhollow-form__rows) label {
+	position: relative;
+	display: block;
+}
+
+:is(.fernhollow-form__tiles, .fernhollow-form__rows) input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	border-radius: 10px;
+	appearance: none;
+	cursor: pointer;
+}
+
+:is(.fernhollow-form__tiles, .fernhollow-form__rows) span {
+	display: flex;
+	align-items: center;
+	box-sizing: border-box;
+	min-height: 56px;
+	border: 1.5px solid var(--fh-border);
+	border-radius: 10px;
+	transition: border-color 200ms, background-color 200ms, color 200ms;
+}
+
+:is(.fernhollow-form__tiles, .fernhollow-form__rows) input:hover + span {
+	border-color: var(--fh-ink);
+}
+
+.fernhollow-form__tiles span {
+	justify-content: center;
+	gap: 8px;
+	padding-inline: 4px;
+	line-height: 1;
+}
+
+/* Keeps the words above the box, but lets presses through to it. */
+.fernhollow-form__tiles span,
+.fernhollow-form__rows span {
+	position: relative;
+	pointer-events: none;
+}
+
+.fernhollow-form__tiles input:checked + span {
+	border-color: var(--fh-pine);
+	background: var(--fh-pine);
+	color: #fff;
+	font-weight: 700;
+}
+
+.fernhollow-form__tiles input:checked + span::before {
+	content: "";
+	width: 16px;
+	height: 16px;
+	flex: none;
+	background: currentColor;
+	mask: url("icons/check-bold.svg") center / contain no-repeat;
+}
+
+.fernhollow-form__rows span {
+	gap: 12px;
+	padding: 8px 16px;
+}
+
+.fernhollow-form__rows span::before {
+	content: "";
+	box-sizing: border-box;
+	flex: none;
+	width: 24px;
+	height: 24px;
+	border: 1.5px solid var(--fh-border);
+	border-radius: 50%;
+	background: var(--fh-paper);
+}
+
+.fernhollow-form__rows input:checked + span {
+	border-color: var(--fh-pine);
+	background: var(--fh-blush);
+	box-shadow: 0 0 0 0.5px var(--fh-pine);
+}
+
+.fernhollow-form__rows input:checked + span::before {
+	border: 8px solid var(--fh-pine);
+}
+
+.fernhollow-form__consent label {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	min-height: 48px;
+	box-sizing: border-box;
+	padding-block: 8px;
+	cursor: pointer;
+}
+
+.fernhollow-form__consent input {
+	flex: none;
+	width: 24px;
+	height: 24px;
+	margin: 2px 0 0;
+	border: 1.5px solid var(--fh-border);
+	border-radius: 6px;
+	background: var(--fh-paper);
+	appearance: none;
+	cursor: pointer;
+}
+
+.fernhollow-form__consent input:hover {
+	border-color: var(--fh-ink);
+}
+
+.fernhollow-form__consent input[aria-invalid] {
+	border-color: var(--fh-error);
+}
+
+.fernhollow-form__consent input:checked {
+	border-color: var(--fh-pine);
+	background: var(--fh-pine);
+}
+
+.fernhollow-form__consent input:checked::before {
+	content: "";
+	display: block;
+	width: 16px;
+	height: 16px;
+	margin: 2.5px;
+	background: #fff;
+	mask: url("icons/check-bold.svg") center / contain no-repeat;
+}
+
+.fernhollow-form__trap {
+	position: absolute;
+	width: 0;
+	height: 0;
+	overflow: hidden;
+}
+
+.wp-block-fernhollow-request-form button {
+	border: 0;
+	cursor: pointer;
+}
+
+.wp-block-fernhollow-request-form button[aria-disabled="true"] {
+	opacity: 0.8;
+	cursor: progress;
+}
+
+.fernhollow-form__alarm {
+	padding: 24px;
+	border: 2px solid var(--fh-error);
+	border-radius: 12px;
+	scroll-margin-top: 24px;
+}
+
+.wp-block-fernhollow-request-form .fernhollow-form__alarm h2 {
+	color: var(--fh-error);
+	font-size: 22px;
+	line-height: 1.45;
+}
+
+.fernhollow-form__alarm ul {
+	margin-top: 8px;
+	padding: 0;
+	list-style: none;
+}
+
+.fernhollow-form__alarm li a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 48px;
+	color: var(--fh-error);
+}
+
+.fernhollow-form__thanks {
+	padding: 24px;
+	border-radius: 12px;
+	background: var(--fh-blush);
+	scroll-margin-top: 24px;
+}
+
+.fernhollow-form__thanks::before {
+	content: "";
+	display: block;
+	width: 32px;
+	height: 32px;
+	margin-bottom: 12px;
+	background: var(--wp--preset--color--success, #2e6b3f);
+	mask: url("icons/check-circle.svg") center / contain no-repeat;
+}
+
+.wp-block-fernhollow-request-form .fernhollow-form__lead {
+	margin-top: 12px;
+	font-size: 22px;
+	line-height: 1.45;
+}
+
+.wp-block-fernhollow-request-form .fernhollow-form__thanks > :is(.fernhollow-form__hint, .is-style-phone) {
+	margin-top: 8px;
+}
+
+@media (max-width: 359px) {
+	.fernhollow-form__tiles input:checked + span::before {
+		display: none;
+	}
+}
+
+@media (min-width: 560px) {
+	.fernhollow-form__about {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.fernhollow-form__about > :is(h2, .is-name) {
+		grid-column: 1 / -1;
+	}
+
+	.fernhollow-form__field.is-people {
+		width: calc(50% - 12px);
+	}
+
+	.fernhollow-form__tiles.has-many {
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+	}
+
+	.fernhollow-form__thanks {
+		padding: 32px;
+	}
+}
+
+/* Windows' high-contrast colours hide backgrounds, so chosen tiles get a thick edge. */
+@media (forced-colors: active) {
+	:is(.fernhollow-form__tiles, .fernhollow-form__rows) input:checked + span {
+		border: 4px solid Highlight;
+	}
+
+	.fernhollow-form__consent input {
+		appearance: auto;
+	}
+}
