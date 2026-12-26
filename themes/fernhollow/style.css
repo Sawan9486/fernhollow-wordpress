@@ -1,0 +1,2464 @@
+/*
+Theme Name: Fernhollow
+Description: A calm block theme for a small clinic: warm paper colours, one green, a friendly serif and a drawn fern. Every page is made of ordinary blocks, so the words, prices and photos can all be changed in the editor.
+Version: 0.1.0
+Requires at least: 7.2
+Tested up to: 7.2
+Requires PHP: 7.4
+Author: Fernhollow demo project
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: fernhollow
+Tags: full-site-editing, block-patterns, block-styles, editor-style, custom-colors, custom-menu, one-column, two-columns, accessibility-ready
+*/
+
+/*
+ * theme.json holds the colours, type, spacing and basic block styles. This file
+ * holds what theme.json can't say: grids that change with the width of the window,
+ * states and movement. It loads in the editor too, so both look the same.
+ *
+ * Widths where the layout changes: 560, 768, 1024 (the menu becomes a row) and 1280px.
+ */
+
+/* ---------- Stand-in fonts ----------
+ * theme.json can't use local(), so these are here. Each is stretched to the real
+ * font's size, so a slow first visit keeps its shape. */
+@font-face {
+	font-family: "Young Serif Georgia";
+	src: local("Georgia");
+	size-adjust: 113.5%;
+	ascent-override: 92.2%;
+	descent-override: 32.2%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: "Young Serif Times";
+	src: local("Times New Roman");
+	size-adjust: 123.8%;
+	ascent-override: 84.5%;
+	descent-override: 29.6%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: "Atkinson Fallback";
+	src: local("Arial");
+	size-adjust: 98.95%;
+	ascent-override: 99.4%;
+	descent-override: 31.9%;
+	line-gap-override: 0%;
+}
+
+/* ---------- Base ---------- */
+body {
+	--fernhollow-focus: var(--wp--preset--color--focus);
+	--fernhollow-ease: cubic-bezier(0, 0, 0.2, 1);
+	-webkit-font-smoothing: antialiased;
+	-webkit-text-size-adjust: 100%;
+}
+
+/* Headings share their lines evenly, so none ends on one word. */
+h1,
+h2,
+h3,
+h4 {
+	text-wrap: balance;
+}
+
+p,
+li,
+figcaption {
+	text-wrap: pretty;
+}
+
+/* Each size has its own line height, which theme.json can only set per block. */
+.has-display-font-size {
+	line-height: 1.1;
+}
+
+.has-lg-font-size {
+	line-height: 1.45;
+}
+
+.has-xs-font-size {
+	line-height: 1.45;
+}
+
+/* A heading's last two words share a line (functions.php ties them together and says
+ * how many ems they take). Where that line is wider than a phone, the type shrinks to fit.
+ * --fernhollow-room is what the page keeps free at the sides. */
+body {
+	--fernhollow-room: 48px;
+}
+
+:is(h1, h2, h3) {
+	--fernhollow-fit: calc((100vw - var(--fernhollow-room)) / var(--fernhollow-ems, 1));
+}
+
+.has-display-font-size {
+	font-size: min(var(--wp--preset--font-size--display), var(--fernhollow-fit)) !important;
+}
+
+h1:not(.has-display-font-size) {
+	font-size: min(var(--wp--preset--font-size--title), var(--fernhollow-fit));
+}
+
+h2:not(.has-xl-font-size) {
+	font-size: min(var(--wp--preset--font-size--heading), var(--fernhollow-fit));
+}
+
+h2.has-xl-font-size {
+	font-size: min(var(--wp--preset--font-size--xl), var(--fernhollow-fit)) !important;
+}
+
+/* Words with an address or a long name in them never push the page sideways. */
+h1,
+h2,
+h3,
+p,
+li {
+	overflow-wrap: break-word;
+}
+
+a {
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+	transition: color 200ms var(--fernhollow-ease), background-color 200ms var(--fernhollow-ease);
+}
+
+a:where(:not(.wp-element-button)):hover {
+	text-decoration-thickness: 2px;
+}
+
+:where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+	outline: 3px solid var(--fernhollow-focus);
+	outline-offset: 2px;
+	border-radius: 6px;
+}
+
+main:focus {
+	outline: none;
+}
+
+.skip-link.screen-reader-text:focus {
+	top: 8px;
+	left: 24px;
+	width: auto;
+	height: auto;
+	padding: 12px 24px;
+	border-radius: 10px;
+	background: var(--wp--preset--color--pine);
+	color: var(--wp--preset--color--white);
+	font-size: 18px;
+	font-weight: 700;
+	line-height: 1.55;
+	text-decoration: none;
+}
+
+/* The footer stays at the bottom of short pages. */
+.wp-site-blocks {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+	min-height: 100dvh;
+}
+
+.wp-site-blocks > * {
+	margin-block: 0;
+}
+
+.wp-site-blocks > main {
+	flex-grow: 1;
+}
+
+/* ---------- Buttons ---------- */
+.wp-block-button .wp-block-button__link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 52px;
+	box-sizing: border-box;
+	transition: 200ms var(--fernhollow-ease);
+	transition-property: color, background-color, border-color, translate, scale;
+}
+
+.wp-block-button .wp-block-button__link:focus-visible {
+	border-radius: 10px;
+}
+
+.wp-block-button .wp-block-button__link:active {
+	translate: 0 1px;
+	scale: 0.98;
+}
+
+.wp-block-button.is-style-outline .wp-block-button__link:is(:hover, :active) {
+	background: var(--wp--preset--color--linen);
+	border-color: var(--wp--preset--color--pine-deep);
+	color: var(--wp--preset--color--pine-deep);
+}
+
+/* ---------- Links on a line of their own ----------
+ * Paragraph styles, with room around the link for a thumb. The icon is drawn by
+ * the style, so changing the words can't break it. */
+:is(.is-style-link, .is-style-plain-links) a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 48px;
+}
+
+/* Not a flex box: the editor wraps the number's no-break space, which would split it. */
+:is(.is-style-phone, .is-style-back) a {
+	display: inline-block;
+	padding-block: calc((48px - 1lh) / 2);
+}
+
+:is(.is-style-phone, .is-style-back) a::before,
+.fernhollow-phone-icon a::before {
+	content: "";
+	display: inline-block;
+	width: 20px;
+	height: 20px;
+	margin-right: 8px;
+	vertical-align: -0.22em;
+	background: currentColor;
+	mask: url("assets/icons/phone.svg") center / contain no-repeat;
+}
+
+.is-style-back a::before {
+	mask-image: url("assets/icons/arrow-left.svg");
+}
+
+.is-style-phone {
+	font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Header ---------- */
+.fernhollow-header {
+	position: relative;
+	z-index: 10;
+}
+
+.fernhollow-header__row {
+	gap: 8px;
+	padding-block: 12px;
+}
+
+.fernhollow-header__row > * {
+	margin-block: 0;
+	white-space: nowrap;
+}
+
+.fernhollow-header .wp-block-site-title {
+	margin-right: auto;
+	font-size: 18px;
+	line-height: 1.55;
+}
+
+.fernhollow-header .wp-block-site-title a {
+	color: var(--wp--preset--color--pine);
+	display: inline-flex;
+	align-items: center;
+	min-height: 48px;
+}
+
+/* On the narrowest phones this gives way first, so the row always fits. */
+.fernhollow-header__row > .fernhollow-phone-icon {
+	flex: 0 1 48px;
+	min-width: 24px;
+}
+
+.fernhollow-header__row > .fernhollow-menu {
+	flex-shrink: 0;
+}
+
+.fernhollow-phone-icon a {
+	position: relative;
+	display: block;
+	height: 48px;
+	overflow: hidden;
+	border-radius: 10px;
+	text-indent: 100%;
+}
+
+.fernhollow-phone-icon a::before {
+	position: absolute;
+	top: 12px;
+	left: calc(50% - 12px);
+	width: 24px;
+	height: 24px;
+	margin: 0;
+}
+
+.fernhollow-phone-icon a:is(:hover, :active) {
+	background: var(--wp--preset--color--linen);
+}
+
+.fernhollow-header .fernhollow-menu {
+	font-weight: 500;
+	gap: 16px;
+}
+
+.fernhollow-menu > .wp-block-navigation__responsive-container .wp-block-navigation-item__content {
+	display: inline-flex;
+	align-items: center;
+	box-sizing: border-box;
+	min-height: 48px;
+	border-block: 3px solid transparent;
+}
+
+.fernhollow-menu > .wp-block-navigation__responsive-container .wp-block-navigation-item__content[aria-current] {
+	border-bottom-color: var(--wp--preset--color--apricot);
+}
+
+.fernhollow-menu .wp-block-navigation__responsive-container-open,
+.fernhollow-overlay .wp-block-navigation-overlay-close {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 48px;
+	padding-inline: 12px;
+	border-radius: 10px;
+	font-weight: 500;
+	transition: background-color 200ms var(--fernhollow-ease);
+}
+
+.fernhollow-menu .wp-block-navigation__responsive-container-open:is(:hover, :active),
+.fernhollow-overlay .wp-block-navigation-overlay-close:is(:hover, :active) {
+	background: var(--wp--preset--color--linen);
+}
+
+.fernhollow-menu .wp-block-navigation__responsive-container-open::before,
+.fernhollow-overlay .wp-block-navigation-overlay-close::before {
+	content: "";
+	width: 24px;
+	height: 24px;
+	background: currentColor;
+	mask: url("assets/icons/list.svg") center / contain no-repeat;
+}
+
+.fernhollow-overlay .wp-block-navigation-overlay-close::before {
+	mask-image: url("assets/icons/x.svg");
+}
+
+@media (min-width: 560px) {
+	.fernhollow-header .wp-block-site-title {
+		font-size: 22px;
+		line-height: 1.45;
+	}
+}
+
+@media (max-width: 359px) {
+	.fernhollow-phone-icon {
+		display: none;
+	}
+}
+
+/* WordPress swaps the menu button for the row at 600px. This row needs 1024px. */
+@media (max-width: 1023px) {
+	.fernhollow-only-wide {
+		display: none !important;
+	}
+
+	.fernhollow-menu .wp-block-navigation__responsive-container-open:not(.always-shown) {
+		display: inline-flex;
+	}
+
+	.fernhollow-menu .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
+		display: none;
+	}
+}
+
+@media (min-width: 1024px) {
+	.fernhollow-only-narrow,
+	.fernhollow-menu .wp-block-navigation__responsive-container-open:not(.always-shown) {
+		display: none;
+	}
+
+	.fernhollow-header__row {
+		gap: 24px;
+		padding-block: 16px;
+	}
+}
+
+@media (min-width: 1280px) {
+	.fernhollow-header__row {
+		gap: 32px;
+	}
+
+	.fernhollow-header .fernhollow-menu {
+		gap: 24px;
+	}
+}
+
+/* Without scripts the button can't open anything, so the links are simply there. */
+@media (scripting: none) and (max-width: 1023px) {
+	.fernhollow-header__row {
+		flex-wrap: wrap;
+	}
+
+	.fernhollow-menu .wp-block-navigation__responsive-container-open:not(.always-shown) {
+		display: none;
+	}
+
+	.fernhollow-menu .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
+		position: static;
+		display: block;
+	}
+}
+
+/* ---------- The menu on small screens: a panel on the right ---------- */
+.fernhollow-menu .wp-block-navigation__responsive-container.is-menu-open {
+	background: color-mix(in srgb, var(--wp--preset--color--ink) 40%, transparent);
+	animation: none;
+	white-space: normal;
+}
+
+.fernhollow-menu .is-menu-open .wp-block-navigation__responsive-close {
+	width: 100%;
+	max-width: 420px;
+	min-height: 100%;
+	margin-right: 0;
+	background: var(--wp--preset--color--oat);
+	box-shadow: var(--wp--preset--shadow--dialog);
+}
+
+/* When the menu is open, WordPress makes the site's own header the size of the window. */
+.has-modal-open .fernhollow-header {
+	z-index: 100;
+}
+
+.fernhollow-overlay {
+	padding: 16px 24px 32px;
+}
+
+.fernhollow-overlay > * {
+	margin-block: 0;
+}
+
+.fernhollow-overlay .wp-block-navigation-overlay-close {
+	display: flex;
+	margin-left: auto;
+	margin-right: -12px;
+}
+
+.fernhollow-overlay .wp-block-navigation {
+	margin-top: 16px;
+	font-family: var(--wp--preset--font-family--display);
+	font-size: 22px;
+	font-weight: 400;
+	line-height: 1.45;
+}
+
+.fernhollow-overlay .wp-block-navigation__container {
+	flex-direction: column;
+	align-items: stretch;
+	gap: 0;
+	width: 100%;
+}
+
+.fernhollow-overlay .wp-block-navigation-item {
+	border-bottom: 1px solid var(--wp--preset--color--line);
+}
+
+.fernhollow-menu .fernhollow-overlay .wp-block-navigation-item__content.wp-block-navigation-item__content {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-grow: 1;
+	min-height: 64px;
+	border: 0;
+}
+
+.fernhollow-overlay .wp-block-navigation-item__content[aria-current]::after {
+	content: "";
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	background: var(--wp--preset--color--apricot);
+}
+
+.fernhollow-overlay .wp-block-buttons {
+	margin-top: 32px;
+}
+
+.fernhollow-overlay :is(.wp-block-button, .wp-block-button__link) {
+	width: 100%;
+}
+
+.fernhollow-overlay .is-style-phone {
+	margin-top: 12px;
+	font-weight: 400;
+}
+
+.fernhollow-overlay .is-style-phone a {
+	color: var(--wp--preset--color--pine);
+	text-decoration: underline;
+}
+
+/* ---------- Footer ---------- */
+.fernhollow-footer {
+	--fernhollow-focus: var(--wp--preset--color--apricot);
+	padding-top: var(--wp--preset--spacing--section);
+	padding-bottom: 48px;
+}
+
+.fernhollow-footer__grid {
+	display: grid;
+	gap: 48px;
+}
+
+.fernhollow-footer__grid > *,
+.fernhollow-footer__clinic > * {
+	margin-block: 0;
+}
+
+.fernhollow-footer .fernhollow-footer__name {
+	font-size: 36px;
+	line-height: 1.2;
+}
+
+.fernhollow-footer__address {
+	margin-top: 24px;
+}
+
+.fernhollow-footer .fernhollow-footer__phone,
+.fernhollow-footer__clinic > .fernhollow-footer__hours {
+	margin-top: 16px;
+}
+
+.fernhollow-footer .fernhollow-footer__phone {
+	line-height: 1.55;
+	font-variant-numeric: tabular-nums;
+}
+
+.fernhollow-footer .fernhollow-footer__phone a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 48px;
+	font-family: var(--wp--preset--font-family--display);
+	font-size: 28px;
+	line-height: 1.25;
+}
+
+.fernhollow-footer :is(p, .wp-block-navigation) a:where(:not(.wp-element-button)) {
+	color: inherit;
+	text-decoration: underline;
+	text-decoration-color: transparent;
+	text-decoration-thickness: 1px;
+	transition: text-decoration-color 200ms var(--fernhollow-ease);
+}
+
+.fernhollow-footer :is(p, .wp-block-navigation) a:where(:not(.wp-element-button)):hover {
+	color: inherit;
+	text-decoration-color: currentColor;
+}
+
+.fernhollow-footer .wp-block-navigation__container {
+	display: block;
+	width: 100%;
+	column-gap: 24px;
+}
+
+.fernhollow-footer .wp-block-navigation-item {
+	break-inside: avoid;
+}
+
+.fernhollow-footer .wp-block-navigation-item__content {
+	display: inline-flex;
+	align-items: center;
+	min-height: 48px;
+}
+
+.fernhollow-footer__note {
+	padding-top: 24px;
+	border-top: 1px solid var(--wp--preset--color--field-border);
+}
+
+.fernhollow-footer p.fernhollow-footer__note a {
+	text-decoration-color: currentcolor;
+}
+
+@media (min-width: 560px) {
+	.fernhollow-footer .wp-block-navigation__container {
+		columns: 2;
+	}
+}
+
+@media (min-width: 1024px) {
+	.fernhollow-footer__grid {
+		grid-template-columns: 1fr 1fr;
+		gap: 24px;
+	}
+
+	.fernhollow-footer__note {
+		grid-column: 1 / -1;
+	}
+}
+
+/* ---------- Photos ---------- */
+.wp-block-image {
+	margin-block: 0;
+}
+
+.wp-block-image img {
+	display: block;
+	background: var(--wp--preset--color--linen);
+}
+
+.wp-block-image img[style*="aspect-ratio"] {
+	width: 100%;
+}
+
+.wp-block-image :where(figcaption) {
+	margin-block: 12px 0;
+	text-align: left;
+}
+
+/* The frame clips the photo while it settles into it. */
+.fernhollow-settle {
+	overflow: hidden;
+	border-radius: 12px;
+}
+
+/* ---------- Sections ---------- */
+/* Sections touch: each has its own room inside. */
+.wp-block-post-content > .wp-block-group {
+	margin-block: 0;
+}
+
+/* Direct children start flush: each section sets its own distances. */
+:is(.fernhollow-flush, .fernhollow-split) > * {
+	margin-block: 0;
+}
+
+.fernhollow-split {
+	display: grid;
+	gap: 48px 24px;
+}
+
+.fernhollow-split > * {
+	min-width: 0;
+}
+
+@media (min-width: 1024px) {
+	.fernhollow-split {
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+	}
+
+	.fernhollow-split > .is-5 {
+		grid-column: span 5;
+	}
+
+	.fernhollow-split > .is-7 {
+		grid-column: span 7;
+	}
+
+	.fernhollow-split > .is-4-end {
+		grid-column: 9 / -1;
+	}
+}
+
+/* Opening section: words on the left, the lead photo off the right edge. */
+.fernhollow-hero {
+	overflow: hidden;
+	overflow: clip;
+}
+
+.fernhollow-hero > .fernhollow-split {
+	padding-top: 24px;
+}
+
+.fernhollow-hero__text > .has-lg-font-size {
+	margin-top: 24px;
+}
+
+.fernhollow-hero__text > .wp-block-buttons {
+	margin-top: 32px;
+}
+
+.fernhollow-hero__text > .is-style-phone {
+	margin-top: 8px;
+}
+
+.fernhollow-hero .fernhollow-hero__photo {
+	position: relative;
+	min-height: 440px;
+	margin-right: -24px;
+	overflow: hidden;
+	border-radius: 12px 0 0 12px;
+	background: var(--wp--preset--color--linen);
+}
+
+.fernhollow-hero .fernhollow-hero__photo img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	border-radius: 0;
+	object-fit: cover;
+}
+
+/* The editor gives the photo a height of its own. */
+.block-editor-block-list__block.fernhollow-hero__photo img {
+	height: 100% !important;
+}
+
+/* The editor puts a resizing box around the photo; it has to fill the frame too. */
+.fernhollow-hero .fernhollow-hero__photo > .components-resizable-box__container {
+	position: absolute !important;
+	inset: 0;
+	width: 100% !important;
+	max-width: none !important;
+	height: 100% !important;
+}
+
+/* A drawn fern that grows up across the photo. Not ::after: the editor uses that one
+ * for the line around the selected block. */
+.is-style-fern {
+	position: relative;
+	overflow: hidden;
+}
+
+.is-style-fern::before {
+	content: "";
+	position: absolute;
+	bottom: -48px;
+	left: -4%;
+	height: 104%;
+	aspect-ratio: 420 / 660;
+	background: url("assets/images/fern.svg") center / 100% 100% no-repeat;
+	z-index: 1;
+	rotate: -6deg;
+	pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+	.fernhollow-hero > .fernhollow-split {
+		padding-top: 0;
+	}
+
+	.fernhollow-hero__text {
+		padding-block: 96px;
+	}
+
+	/* The column is narrowest just above 1024px. */
+	.fernhollow-hero__text > .has-display-font-size {
+		font-size: min(60px, 5.4vw) !important;
+	}
+
+	/* From the page's right margin to the edge of the window, at any width. */
+	.fernhollow-hero .fernhollow-hero__photo {
+		margin-right: min(-24px, calc((1200px - 100vw) / 2 - 24px));
+	}
+}
+
+@media (min-width: 1280px) {
+	.fernhollow-hero__text {
+		padding-block: 128px;
+	}
+}
+
+/* Numbered steps: a list style, so a new line numbers itself. */
+.is-style-steps,
+.is-style-steps-across {
+	display: grid;
+	gap: 24px;
+	padding: 0;
+	list-style: none;
+	counter-reset: step;
+}
+
+.is-style-steps > li,
+.is-style-steps-across > li {
+	position: relative;
+	box-sizing: border-box;
+	min-height: 48px;
+	margin: 0;
+	padding: 8px 0 0 64px;
+	counter-increment: step;
+}
+
+.is-style-steps > li::before,
+.is-style-steps-across > li::before {
+	content: counter(step);
+	content: counter(step) / "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	display: grid;
+	place-items: center;
+	width: 48px;
+	height: 48px;
+	border-radius: 50%;
+	background: var(--wp--preset--color--apricot);
+	color: var(--wp--preset--color--ink);
+	font-family: var(--wp--preset--font-family--display);
+	font-size: 22px;
+	line-height: 1.45;
+}
+
+.is-style-steps-across {
+	gap: 32px;
+	color: var(--wp--preset--color--ink-muted);
+}
+
+.is-style-steps-across strong {
+	display: block;
+	margin-bottom: 4px;
+	color: var(--wp--preset--color--ink);
+	font-family: var(--wp--preset--font-family--display);
+	font-size: 22px;
+	font-weight: 400;
+	line-height: 1.45;
+	text-wrap: balance;
+}
+
+.fernhollow-steps > .is-style-steps-across {
+	margin-top: 48px;
+}
+
+@media (min-width: 560px) {
+	.is-style-steps-across {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+@media (min-width: 1024px) {
+	.is-style-steps-across {
+		grid-template-columns: repeat(4, 1fr);
+		gap: 24px;
+	}
+
+	.is-style-steps-across > li {
+		padding: 64px 16px 0 0;
+	}
+}
+
+/* Paying: a ruled list beside a large sentence and a tall photo. */
+.is-style-ruled {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.is-style-ruled > li {
+	margin: 0;
+	padding-block: 16px;
+	border-top: 1px solid var(--wp--preset--color--line);
+}
+
+.fernhollow-paying__list > .is-style-ruled {
+	margin-top: 24px;
+}
+
+.fernhollow-paying__list > .is-style-link {
+	margin-top: 8px;
+}
+
+.fernhollow-paying__quote > * {
+	margin-block: 0;
+}
+
+.fernhollow-paying__quote p {
+	line-height: 1.2;
+	text-wrap: balance;
+}
+
+.fernhollow-paying__quote .wp-block-image {
+	display: none;
+}
+
+@media (max-width: 1023px) {
+	.fernhollow-paying__quote {
+		order: -1;
+	}
+}
+
+@media (min-width: 560px) {
+	.fernhollow-paying__quote {
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		align-items: end;
+		gap: 24px;
+	}
+
+	.fernhollow-paying__quote p {
+		grid-column: span 3;
+		padding-bottom: 32px;
+	}
+
+	.fernhollow-paying__quote .wp-block-image {
+		display: block;
+		grid-column: span 2;
+	}
+}
+
+@media (min-width: 1024px) {
+	.fernhollow-paying__list {
+		padding-top: 32px;
+	}
+}
+
+/* Services: a leaflet-style list with prices. */
+.fernhollow-services {
+	border-top: 1px solid var(--wp--preset--color--line);
+}
+
+.fernhollow-services__intro {
+	display: grid;
+	align-items: end;
+	gap: 32px;
+}
+
+.fernhollow-services__intro > * {
+	margin-block: 0;
+}
+
+.fernhollow-services__intro .is-style-link {
+	margin-top: 8px;
+}
+
+.fernhollow-services > .fernhollow-rows {
+	margin-top: 48px;
+}
+
+.fernhollow-rows {
+	padding-inline: 16px;
+}
+
+.fernhollow-rows > * {
+	margin-block: 0;
+	break-inside: avoid;
+}
+
+@media (min-width: 560px) {
+	.fernhollow-services__intro {
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		gap: 24px;
+	}
+
+	.fernhollow-services__intro > * {
+		grid-column: span 5;
+	}
+
+	.fernhollow-services__intro > .wp-block-image {
+		grid-column: span 7;
+	}
+}
+
+@media (min-width: 1024px) {
+	.fernhollow-services__intro > * {
+		grid-column: span 4;
+	}
+
+	.fernhollow-services__intro > .wp-block-image {
+		grid-column: span 8;
+	}
+
+	.fernhollow-services > .fernhollow-rows {
+		columns: 2;
+		column-gap: 96px;
+	}
+}
+
+/* One service: name, price, one line about it. The whole row is the link. */
+.is-style-service-row {
+	position: relative;
+	display: grid;
+	align-items: baseline;
+	gap: 4px 24px;
+	margin-inline: -16px;
+	padding: 16px;
+	border-bottom: 1px solid var(--wp--preset--color--line);
+	transition: background-color 200ms var(--fernhollow-ease);
+}
+
+.is-style-service-row > * {
+	margin-block: 0;
+}
+
+/* On phones the name has the whole line, so it never breaks; the price goes under it. */
+.is-style-service-row > .wp-block-heading {
+	font-size: min(22px, var(--fernhollow-fit));
+	transition: translate 200ms var(--fernhollow-ease);
+}
+
+.is-style-service-row > .wp-block-heading a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.is-style-service-row > .wp-block-heading a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.is-style-service-row > .wp-block-heading a:focus-visible {
+	outline: none;
+}
+
+.is-style-service-row > .wp-block-heading a:focus-visible::after {
+	outline: 3px solid var(--fernhollow-focus);
+	outline-offset: 2px;
+	border-radius: 6px;
+}
+
+.fernhollow-price {
+	display: flex;
+	gap: 0.28em;
+}
+
+.fernhollow-price > * {
+	margin-block: 0;
+}
+
+.is-style-service-row > .fernhollow-price {
+	font-weight: 500;
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+
+.is-style-service-row > p:last-child {
+	grid-column: 1 / -1;
+	max-width: 64ch;
+	color: var(--wp--preset--color--ink-muted);
+}
+
+.is-style-service-row:is(:hover, :active) {
+	background: var(--wp--preset--color--linen);
+}
+
+@media (hover: hover) {
+	.is-style-service-row:hover > .wp-block-heading {
+		translate: 8px 0;
+	}
+}
+
+@media (min-width: 560px) {
+	.is-style-service-row {
+		grid-template-columns: 1fr max-content;
+	}
+
+	/* The smaller size is for two columns that have only just opened. */
+	.is-style-service-row > .wp-block-heading {
+		font-size: clamp(25px, 2.45vw, 28px);
+		line-height: 1.25;
+	}
+
+	.is-style-service-row > p:last-child {
+		padding-right: 32px;
+	}
+}
+
+/* A photo off the left edge, with a panel over its lower corner. */
+.fernhollow-overlap > .wp-block-image {
+	margin-right: 0;
+	margin-left: -24px;
+	overflow: hidden;
+	border-radius: 0 12px 12px 0;
+}
+
+.fernhollow-overlap > .wp-block-image img {
+	width: 100%;
+	max-height: 820px;
+	border-radius: 0;
+}
+
+.fernhollow-overlap__panel {
+	--fernhollow-room: 96px;
+	position: relative;
+	margin-top: -64px;
+	padding: 24px;
+	box-sizing: border-box;
+}
+
+.fernhollow-overlap__panel > * {
+	margin-block: 0;
+}
+
+.fernhollow-overlap__panel > p {
+	margin-top: 12px;
+}
+
+.fernhollow-overlap__panel > .wp-block-buttons {
+	margin-top: 24px;
+}
+
+@media (min-width: 768px) {
+	.fernhollow-overlap > .fernhollow-overlap__panel {
+		max-width: 560px;
+		margin-right: max(0px, calc((100% - 1152px) / 2)) !important;
+		padding: 32px;
+	}
+}
+
+@media (min-width: 1024px) {
+	.fernhollow-overlap > .wp-block-image {
+		margin-right: calc(40vw - 24px);
+	}
+
+	.fernhollow-overlap__panel {
+		margin-top: -128px;
+	}
+}
+
+/* Opening hours: a table style. Today's row is marked by assets/js/view.js. */
+.fernhollow-hours {
+	margin-top: 24px;
+	padding: 8px;
+	border-radius: 12px;
+}
+
+.wp-block-table.is-style-hours {
+	margin: 0;
+	overflow: visible;
+}
+
+.is-style-hours table {
+	border-collapse: collapse;
+	white-space: nowrap;
+	font-size: 18px;
+	font-variant-numeric: tabular-nums;
+}
+
+.is-style-hours tr {
+	border-bottom: 1px solid var(--wp--preset--color--line);
+	transition: background-color 300ms var(--fernhollow-ease);
+}
+
+.is-style-hours :is(td, th) {
+	position: relative;
+	padding: 12px;
+	border: 0;
+	font-weight: 400;
+	text-align: left;
+}
+
+.is-style-hours :is(td, th):last-child {
+	text-align: right;
+}
+
+.is-style-hours .is-closed {
+	color: var(--wp--preset--color--ink-muted);
+}
+
+.is-style-hours .is-today {
+	border-bottom-color: transparent;
+	background: var(--wp--preset--color--apricot);
+	color: var(--wp--preset--color--ink);
+}
+
+.is-style-hours .fernhollow-today {
+	font-weight: 700;
+}
+
+@media (max-width: 559px) {
+	/* On a phone the word goes under the day, which rises to make room. */
+	.is-style-hours .is-today .fernhollow-day {
+		display: inline-block;
+		translate: 0 -8px;
+	}
+
+	.is-style-hours .fernhollow-today {
+		position: absolute;
+		bottom: 4px;
+		left: 12px;
+		font-size: 14px;
+		line-height: 1.45;
+	}
+}
+
+@media (max-width: 359px) {
+	.is-style-hours table {
+		font-size: 16px;
+	}
+
+	.is-style-hours :is(td, th) {
+		padding-inline: 8px;
+	}
+
+	.is-style-hours .fernhollow-today {
+		left: 8px;
+	}
+}
+
+@media (min-width: 560px) {
+	.fernhollow-hours {
+		padding: 16px;
+	}
+
+	.is-style-hours :is(td, th) {
+		padding-inline: 16px;
+	}
+
+	.is-style-hours .fernhollow-today {
+		margin-left: 4px;
+	}
+}
+
+/* Where we are: a picture of a map with its street names, pin and credit on top. */
+.fernhollow-visit {
+	row-gap: 32px;
+}
+
+.fernhollow-place {
+	display: grid;
+	gap: 32px;
+}
+
+.fernhollow-place > * {
+	margin-block: 0;
+}
+
+.fernhollow-map {
+	position: relative;
+}
+
+.fernhollow-map > * {
+	margin-block: 0;
+}
+
+.fernhollow-map .wp-block-image {
+	position: relative;
+}
+
+.fernhollow-map .wp-block-image a {
+	position: relative;
+	display: block;
+	overflow: hidden;
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: 12px;
+	transition: border-color 200ms var(--fernhollow-ease);
+}
+
+.fernhollow-map .wp-block-image a:hover {
+	border-color: var(--wp--preset--color--pine);
+}
+
+.fernhollow-map .wp-block-image a:focus-visible {
+	border-radius: 12px;
+}
+
+.fernhollow-map .wp-block-image img {
+	width: 100%;
+	height: auto;
+	border-radius: 0;
+}
+
+.fernhollow-map .wp-block-image a::after {
+	content: "";
+	position: absolute;
+	bottom: 50%;
+	left: 50%;
+	width: 48px;
+	height: 48px;
+	margin-left: -24px;
+	background: var(--wp--preset--color--pine);
+	mask: url("assets/icons/map-pin-fill.svg") center / contain no-repeat;
+	transition: translate 200ms var(--fernhollow-ease);
+}
+
+.fernhollow-map .wp-block-image a:hover::after {
+	translate: 0 -8px;
+}
+
+/* Words on the map sit over the picture, not over its caption (36px below it). */
+.fernhollow-map > p {
+	position: absolute;
+	pointer-events: none;
+	line-height: 1.45;
+}
+
+.fernhollow-map > .fernhollow-map__credit {
+	right: 1px;
+	bottom: 37px;
+	padding: 4px 8px;
+	border-radius: 6px 0 11px;
+	background: var(--wp--preset--color--oat);
+}
+
+.fernhollow-map > .fernhollow-map__street {
+	translate: -50% -50%;
+	rotate: -17deg;
+	white-space: nowrap;
+}
+
+.fernhollow-map > .is-queen {
+	left: 30%;
+	top: calc((100% - 36px) * 0.66);
+}
+
+.fernhollow-map > .is-dundas {
+	left: 64%;
+	top: calc((100% - 36px) * 0.21);
+}
+
+@media (max-width: 559px) {
+	.fernhollow-map > .fernhollow-map__street {
+		display: none;
+	}
+}
+
+.fernhollow-address {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 24px;
+}
+
+.fernhollow-address > *,
+.fernhollow-address .has-lg-font-size {
+	margin-block: 0;
+}
+
+.fernhollow-address .is-style-link {
+	margin-top: 8px;
+}
+
+.fernhollow-address > .wp-block-image {
+	width: 100%;
+}
+
+@media (min-width: 560px) {
+	.fernhollow-address > .wp-block-image {
+		width: 280px;
+	}
+}
+
+@media (min-width: 1024px) {
+	.fernhollow-place {
+		padding-left: 24px;
+	}
+}
+
+/* ---------- Services page ---------- */
+.fernhollow-list-page {
+	padding-block: 48px 64px;
+	row-gap: 24px;
+}
+
+.fernhollow-list-page .wp-block-post-title {
+	margin-bottom: 32px;
+}
+
+.fernhollow-callout {
+	padding: 24px;
+	border-radius: 12px;
+}
+
+.fernhollow-callout > * {
+	max-width: 64ch;
+	margin-block: 0;
+}
+
+.fernhollow-list-page .fernhollow-callout ~ .wp-block-heading {
+	margin-top: 64px;
+	margin-bottom: 8px;
+}
+
+.fernhollow-list-page__photo {
+	display: none;
+}
+
+@media (max-width: 559px) {
+	.fernhollow-list-page .wp-block-post-title {
+		max-width: 6.5em;
+	}
+}
+
+@media (min-width: 1024px) {
+	.fernhollow-list-page {
+		padding-block: 64px 96px;
+	}
+
+	/* Stays beside the list while you read down it. */
+	.fernhollow-list-page__photo {
+		display: block;
+	}
+
+	.fernhollow-list-page__photo > .wp-block-image {
+		position: sticky;
+		top: 48px;
+	}
+}
+
+/* ---------- A service page ---------- */
+.fernhollow-service {
+	row-gap: 32px;
+	padding-block: 24px 64px;
+}
+
+.fernhollow-service__top > *,
+.fernhollow-service__body > * {
+	margin-block: 0;
+}
+
+.fernhollow-service__top > .wp-block-post-title,
+.fernhollow-service__top > .has-lg-font-size {
+	margin-top: 16px;
+}
+
+.fernhollow-service__body > .wp-block-heading {
+	margin-top: 48px;
+}
+
+.fernhollow-service__body > p {
+	max-width: 64ch;
+	margin-top: 12px;
+}
+
+.fernhollow-service__body > .is-style-steps {
+	margin-top: 24px;
+}
+
+.fernhollow-service__body > .is-style-steps + p {
+	margin-top: 24px;
+	font-weight: 500;
+}
+
+.fernhollow-glance {
+	padding: 24px;
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: 12px;
+	font-variant-numeric: tabular-nums;
+}
+
+.fernhollow-glance > * {
+	margin-block: 0;
+}
+
+@media (max-width: 359px) {
+	.fernhollow-glance {
+		padding-inline: 16px;
+	}
+}
+
+.fernhollow-glance .wp-block-table {
+	margin: 0;
+	overflow: visible;
+}
+
+.fernhollow-glance table {
+	border-collapse: collapse;
+}
+
+.fernhollow-glance tr {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 24px;
+	padding-block: 12px;
+	border-bottom: 1px solid var(--wp--preset--color--line);
+}
+
+.fernhollow-glance :is(th, td) {
+	padding: 0;
+	border: 0;
+	font-weight: 400;
+	text-align: left;
+	color: var(--wp--preset--color--ink-muted);
+}
+
+.fernhollow-glance td:last-child {
+	font-weight: 500;
+	text-align: right;
+	white-space: nowrap;
+	color: var(--wp--preset--color--ink);
+}
+
+.fernhollow-glance > .fernhollow-price {
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 24px;
+	padding-bottom: 12px;
+	border-bottom: 1px solid var(--wp--preset--color--line);
+	color: var(--wp--preset--color--ink-muted);
+}
+
+.fernhollow-glance > .fernhollow-price > :last-child {
+	color: var(--wp--preset--color--ink);
+	font-family: var(--wp--preset--font-family--display);
+	font-size: 28px;
+	font-weight: 400;
+	line-height: 1.25;
+}
+
+.fernhollow-glance > .wp-block-buttons {
+	margin-top: 24px;
+}
+
+.fernhollow-glance :is(.wp-block-button, .wp-block-button__link) {
+	width: 100%;
+}
+
+.fernhollow-glance > .is-style-phone {
+	margin-top: 8px;
+	text-align: center;
+}
+
+.fernhollow-related {
+	padding-block: 64px;
+}
+
+.fernhollow-related > .fernhollow-split {
+	row-gap: 24px;
+}
+
+@media (max-width: 559px) {
+	/* Room for three lines keeps things still while fonts load. */
+	.fernhollow-service__top > .has-lg-font-size {
+		min-height: 3lh;
+	}
+}
+
+@media (min-width: 1024px) {
+	.fernhollow-service {
+		grid-template-rows: auto 1fr;
+		padding-bottom: 96px;
+	}
+
+	.fernhollow-service > .fernhollow-service__aside {
+		grid-row: 1 / span 2;
+		grid-column: 9 / -1;
+		padding-top: 64px;
+	}
+
+	.fernhollow-glance {
+		position: sticky;
+		top: 48px;
+	}
+
+	.fernhollow-related > .fernhollow-split > .wp-block-heading {
+		grid-column: span 4;
+	}
+
+	.fernhollow-related > .fernhollow-split > .fernhollow-rows {
+		grid-column: span 8;
+	}
+}
+
+/* ---------- Small pieces several pages use ---------- */
+.is-style-monogram {
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 96px;
+	height: 96px;
+	border-radius: 50%;
+	background: var(--wp--preset--color--blush);
+	color: var(--wp--preset--color--pine);
+	font-family: var(--wp--preset--font-family--display);
+	font-size: 36px;
+	line-height: 1.2;
+}
+
+.fernhollow-speaks {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px;
+	color: var(--wp--preset--color--ink-muted);
+	font-size: 16px;
+	line-height: 1.5;
+}
+
+.fernhollow-speaks > * {
+	margin-block: 0;
+}
+
+.is-style-tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	padding: 0;
+	list-style: none;
+}
+
+.is-style-tags > li {
+	margin: 0;
+	padding: 4px 8px;
+	border-radius: 6px;
+	background: var(--wp--preset--color--linen);
+	color: var(--wp--preset--color--ink);
+	font-size: 14px;
+	line-height: 1.45;
+}
+
+.has-linen-background-color .is-style-tags > li {
+	background: var(--wp--preset--color--oat);
+}
+
+/* Facts: a line between each, and an icon. Without a class of its own, it's a tick. */
+.is-style-facts {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.is-style-facts > li {
+	position: relative;
+	margin: 0;
+	padding: 16px 0 16px 40px;
+	border-bottom: 1px solid var(--wp--preset--color--line);
+}
+
+.is-style-facts > li::before {
+	content: "";
+	position: absolute;
+	top: 20px;
+	left: 0;
+	width: 24px;
+	height: 24px;
+	background: var(--wp--preset--color--pine);
+	mask: url("assets/icons/check.svg") center / contain no-repeat;
+}
+
+.is-style-facts > .is-icon-train::before {
+	mask-image: url("assets/icons/train.svg");
+}
+
+.is-style-facts > .is-icon-car::before {
+	mask-image: url("assets/icons/car.svg");
+}
+
+.is-style-facts > .is-icon-bicycle::before {
+	mask-image: url("assets/icons/bicycle.svg");
+}
+
+.is-style-facts > .is-icon-wheelchair::before {
+	mask-image: url("assets/icons/wheelchair.svg");
+}
+
+/* Questions that open. The plus turns into a minus. */
+.wp-block-details {
+	margin-block: 0;
+	border-bottom: 1px solid var(--wp--preset--color--line);
+}
+
+.wp-block-details > summary {
+	position: relative;
+	display: flex;
+	align-items: center;
+	box-sizing: border-box;
+	min-height: 56px;
+	padding: 12px 36px 12px 0;
+	font-weight: 500;
+	list-style: none;
+	transition: color 200ms var(--fernhollow-ease);
+}
+
+.wp-block-details > summary::-webkit-details-marker {
+	display: none;
+}
+
+.wp-block-details > summary:hover {
+	color: var(--wp--preset--color--pine);
+}
+
+.wp-block-details > summary::before,
+.wp-block-details > summary::after {
+	content: "";
+	position: absolute;
+	top: calc(50% - 10px);
+	right: 0;
+	width: 20px;
+	height: 20px;
+	background: currentColor;
+	mask: url("assets/icons/plus.svg") center / contain no-repeat;
+	transition: rotate 300ms var(--fernhollow-ease), opacity 300ms var(--fernhollow-ease);
+}
+
+.wp-block-details > summary::after {
+	mask-image: url("assets/icons/minus.svg");
+	rotate: -90deg;
+	opacity: 0;
+}
+
+.wp-block-details[open] > summary::before {
+	rotate: 90deg;
+	opacity: 0;
+}
+
+.wp-block-details[open] > summary::after {
+	rotate: 0deg;
+	opacity: 1;
+}
+
+.wp-block-details > p {
+	max-width: 64ch;
+	margin-block: 0;
+	padding-bottom: 24px;
+	color: var(--wp--preset--color--ink-muted);
+}
+
+.fernhollow-callout > .wp-block-heading {
+	margin-bottom: 8px;
+}
+
+.fernhollow-callout {
+	--fernhollow-room: 96px;
+}
+
+/* ---------- Team page ---------- */
+.fernhollow-team__top {
+	padding-top: 48px;
+}
+
+.fernhollow-team__top > .fernhollow-split {
+	gap: 16px 24px;
+	align-items: end;
+}
+
+.fernhollow-team__top > .wp-block-image {
+	margin-top: 32px;
+}
+
+.fernhollow-team__founder {
+	padding-block: 48px 64px;
+}
+
+.fernhollow-person {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 16px;
+}
+
+.fernhollow-person > *,
+.fernhollow-person__name > * {
+	margin-block: 0;
+}
+
+.fernhollow-founder > .fernhollow-person {
+	gap: 24px;
+}
+
+.fernhollow-founder .is-style-monogram {
+	width: 128px;
+	height: 128px;
+	font-size: 48px;
+}
+
+.fernhollow-founder .fernhollow-person__name > .has-lg-font-size {
+	margin: 4px 0 12px;
+}
+
+.fernhollow-founder > p {
+	max-width: 64ch;
+	margin-top: 12px;
+}
+
+.fernhollow-founder > .has-lg-font-size {
+	margin-top: 32px;
+}
+
+.fernhollow-founder > h3 {
+	margin-top: 48px;
+	font-size: 28px;
+	line-height: 1.25;
+}
+
+.fernhollow-team__counter {
+	width: 75%;
+}
+
+.fernhollow-team__others {
+	padding-block: 64px;
+}
+
+.fernhollow-team__others > .fernhollow-split > .wp-block-image {
+	display: none;
+}
+
+.fernhollow-people {
+	display: grid;
+	gap: 48px;
+}
+
+.fernhollow-people > *,
+.fernhollow-people > * > * {
+	margin-block: 0;
+}
+
+.fernhollow-people > * {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+@media (min-width: 560px) {
+	.fernhollow-person {
+		flex-direction: row;
+		align-items: center;
+	}
+
+	.fernhollow-founder > .fernhollow-person {
+		gap: 32px;
+	}
+
+	.fernhollow-founder .is-style-monogram {
+		width: 200px;
+		height: 200px;
+		font-size: 60px;
+	}
+
+	.fernhollow-team__counter {
+		width: 50%;
+	}
+}
+
+@media (min-width: 768px) {
+	.fernhollow-people {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.fernhollow-people > :nth-child(even) {
+		position: relative;
+		top: 64px;
+	}
+}
+
+@media (min-width: 1024px) {
+	.fernhollow-team__top {
+		padding-top: 64px;
+	}
+
+	.fernhollow-team__top > .wp-block-image {
+		margin-top: 48px;
+	}
+
+	.fernhollow-team__top > .wp-block-image img {
+		aspect-ratio: 5 / 2 !important;
+	}
+
+	.fernhollow-team__founder {
+		padding-block: 0 96px;
+	}
+
+	.fernhollow-founder {
+		padding-top: 64px;
+	}
+
+	/* Steps up over the wide photo, like a second print laid on the first. */
+	.fernhollow-split > .fernhollow-team__counter {
+		position: relative;
+		width: auto;
+		margin-top: -96px;
+		align-self: start;
+		box-shadow: 0 0 0 8px var(--wp--preset--color--oat);
+	}
+
+	.fernhollow-team__others {
+		padding-block: 96px;
+	}
+
+	.fernhollow-team__others > .fernhollow-split > .wp-block-image {
+		display: block;
+		grid-column: span 3;
+		position: relative;
+	}
+
+	.fernhollow-team__others > .fernhollow-split > .wp-block-image img {
+		position: absolute;
+		inset: 0;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.fernhollow-team__others > .fernhollow-split > .fernhollow-people {
+		grid-column: 5 / -1;
+	}
+}
+
+/* ---------- New patients page ---------- */
+.fernhollow-new {
+	row-gap: 64px;
+	padding-block: 48px 64px;
+}
+
+.fernhollow-new > .is-style-steps,
+.fernhollow-new__bring > .is-style-steps {
+	margin-top: 24px;
+}
+
+.fernhollow-new__bring > .fernhollow-callout {
+	margin-top: 48px;
+}
+
+.fernhollow-new__corner {
+	display: none;
+}
+
+.fernhollow-new__street {
+	margin-left: -24px;
+	overflow: hidden;
+	border-radius: 0 12px 12px 0;
+}
+
+.fernhollow-new__street img {
+	border-radius: 0;
+}
+
+.fernhollow-new__money {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
+
+.fernhollow-new__money > p {
+	max-width: 64ch;
+	margin-top: 12px;
+}
+
+.fernhollow-new__money > p + .wp-block-heading {
+	margin-top: 48px;
+}
+
+.fernhollow-new__questions > .wp-block-heading {
+	margin-bottom: 16px;
+}
+
+.fernhollow-new__book {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 32px;
+	margin-top: 48px !important;
+}
+
+.fernhollow-new__book > * {
+	margin-block: 0;
+}
+
+@media (min-width: 1024px) {
+	.fernhollow-new {
+		padding-block: 64px 96px;
+	}
+
+	.fernhollow-new > .wp-block-post-title,
+	.fernhollow-new > .fernhollow-new__bring {
+		grid-column: 1 / span 7;
+	}
+
+	.fernhollow-new__corner {
+		display: block;
+		align-self: start;
+	}
+
+	.fernhollow-new > .fernhollow-new__street {
+		position: relative;
+		grid-column: span 5;
+		min-height: 480px;
+		margin-left: min(-24px, calc((1200px - 100vw) / 2 - 24px));
+	}
+
+	.fernhollow-new__street img {
+		position: absolute;
+		inset: 0;
+		height: 100%;
+	}
+
+	.fernhollow-new > .fernhollow-new__money {
+		grid-column: 7 / span 6;
+	}
+
+	.fernhollow-new > .fernhollow-new__questions {
+		grid-column: 1 / span 8;
+	}
+}
+
+/* ---------- Visit page ---------- */
+.fernhollow-find {
+	padding-block: 48px 64px;
+}
+
+.fernhollow-find > .wp-block-post-title {
+	grid-column: 1 / -1;
+}
+
+.fernhollow-find__address > .has-lg-font-size {
+	margin-top: 12px;
+}
+
+.fernhollow-find__address > .is-style-phone {
+	margin-top: 8px;
+}
+
+.fernhollow-find__address > .is-style-phone + p {
+	margin-top: 24px;
+	color: var(--wp--preset--color--ink-muted);
+}
+
+.fernhollow-find__address > .is-style-phone + p a {
+	white-space: nowrap;
+}
+
+.fernhollow-around {
+	display: grid;
+	gap: 24px;
+	padding-bottom: 64px;
+}
+
+.fernhollow-around > * {
+	min-width: 0;
+	margin-block: 0;
+}
+
+.fernhollow-around > .wp-block-image {
+	display: none;
+}
+
+.fernhollow-street > .wp-block-image img {
+	max-height: 760px;
+	border-radius: 0;
+}
+
+.fernhollow-street__panel {
+	position: relative;
+	display: grid;
+	gap: 48px;
+	margin-top: -48px;
+	padding: 32px 0 64px;
+}
+
+/* The panel's paper runs into the page's, so only its top corners show. */
+.fernhollow-street__panel::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	border-radius: 12px;
+	background: var(--wp--preset--color--oat);
+}
+
+.fernhollow-street__panel {
+	isolation: isolate;
+}
+
+.fernhollow-street__panel > * {
+	margin-block: 0;
+}
+
+.fernhollow-street__panel .is-style-facts {
+	margin-top: 12px;
+}
+
+.fernhollow-street__panel p {
+	margin-top: 16px;
+}
+
+@media (min-width: 560px) {
+	.fernhollow-around {
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+	}
+
+	.fernhollow-around > .fernhollow-map {
+		grid-column: span 8;
+	}
+
+	.fernhollow-around > .wp-block-image {
+		position: relative;
+		display: block;
+		grid-column: span 4;
+		margin-bottom: 36px;
+	}
+
+	.fernhollow-around > .wp-block-image img {
+		position: absolute;
+		inset: 0;
+		height: 100%;
+	}
+
+	.fernhollow-around > .wp-block-buttons {
+		grid-column: 1 / -1;
+	}
+
+	.fernhollow-street > .wp-block-image img {
+		aspect-ratio: 5 / 2 !important;
+	}
+
+	.fernhollow-hours-large .is-style-hours table {
+		font-size: 22px;
+		line-height: 1.45;
+	}
+
+	.fernhollow-hours-large .is-style-hours :is(td, th) {
+		padding-inline: 24px;
+	}
+}
+
+.fernhollow-hours-large .is-style-hours :is(td, th) {
+	padding-block: 16px;
+}
+
+@media (min-width: 1024px) {
+	.fernhollow-find {
+		padding-block: 64px 96px;
+	}
+
+	.fernhollow-find > .fernhollow-hours-large {
+		grid-column: span 8;
+	}
+
+	.fernhollow-find > .fernhollow-find__address {
+		grid-column: span 4;
+		padding-left: 24px;
+	}
+
+	.fernhollow-around {
+		padding-bottom: 96px;
+	}
+
+	.fernhollow-street__panel {
+		grid-template-columns: 1fr 1fr;
+		gap: 96px;
+		margin-top: -96px;
+		padding: 64px 64px 96px;
+	}
+}
+
+/* ---------- Booking page ---------- */
+.fernhollow-book {
+	padding-block: 32px 64px;
+}
+
+.fernhollow-book__form > .has-lg-font-size {
+	margin-top: 16px;
+}
+
+.fernhollow-book__form > .has-sm-font-size {
+	margin-top: 12px;
+	line-height: 1.5;
+}
+
+.fernhollow-book__form > :last-child {
+	margin-top: 32px;
+}
+
+.fernhollow-next {
+	--fernhollow-room: 96px;
+	padding: 24px;
+	border-radius: 12px;
+}
+
+.fernhollow-next > * {
+	margin-block: 0;
+}
+
+.fernhollow-next > .is-style-plain-links {
+	display: grid;
+	gap: 12px;
+	margin-top: 12px;
+}
+
+.fernhollow-next > .fernhollow-next__today {
+	margin-top: 24px;
+	font-weight: 500;
+}
+
+.fernhollow-next > h3 {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 16px 0 8px;
+	font-size: 18px;
+	line-height: 1.55;
+}
+
+.fernhollow-next > h3::before {
+	content: "";
+	width: 20px;
+	height: 20px;
+	background: currentColor;
+	mask: url("assets/icons/clock.svg") center / contain no-repeat;
+}
+
+.fernhollow-hours-small {
+	margin-inline: -12px !important;
+}
+
+.fernhollow-hours-small .is-style-hours table {
+	font-size: 16px;
+	line-height: 1.5;
+}
+
+.fernhollow-hours-small .is-style-hours :is(td, th) {
+	padding-inline: 12px;
+}
+
+.fernhollow-hours-small .is-style-hours .fernhollow-today {
+	left: 12px;
+}
+
+@media (max-width: 359px) {
+	.fernhollow-hours-small .is-style-hours :is(td, th) {
+		padding-inline: 4px;
+	}
+
+	.fernhollow-hours-small .is-style-hours .fernhollow-today {
+		left: 4px;
+	}
+}
+
+@media (min-width: 560px) {
+	.fernhollow-hours-small .is-style-hours :is(td, th) {
+		padding-block: 8px;
+	}
+}
+
+@media (min-width: 1024px) {
+	.fernhollow-book {
+		padding-block: 48px 96px;
+	}
+
+	.fernhollow-book > .fernhollow-book__aside {
+		grid-column: span 5;
+	}
+
+	.fernhollow-book__form > :last-child {
+		margin-top: 48px;
+	}
+
+	.fernhollow-next {
+		position: sticky;
+		top: 48px;
+	}
+}
+
+@media (min-width: 1280px) {
+	.fernhollow-book > .fernhollow-book__aside {
+		grid-column: 9 / -1;
+	}
+}
+
+/* ---------- Privacy and credits ---------- */
+.fernhollow-reading {
+	padding-block: 48px 64px;
+}
+
+.fernhollow-reading > * {
+	max-width: 680px;
+	margin-block: 0;
+}
+
+.fernhollow-reading > .has-lg-font-size {
+	margin-top: 24px;
+}
+
+.fernhollow-reading > .has-ink-muted-color {
+	margin-top: 16px;
+}
+
+.fernhollow-reading > .wp-block-heading {
+	margin-top: 32px;
+}
+
+.fernhollow-reading > .wp-block-heading + p,
+.fernhollow-reading > .wp-block-heading ~ p {
+	margin-top: 8px;
+}
+
+.fernhollow-reading > .wp-block-list,
+.fernhollow-reading > .wp-block-buttons {
+	margin-top: 16px;
+}
+
+.fernhollow-reading > .wp-block-list + p {
+	margin-top: 32px;
+}
+
+.fernhollow-reading > .fernhollow-credits {
+	display: grid;
+	max-width: none;
+	margin-block: 48px 64px;
+	column-gap: 48px;
+}
+
+.fernhollow-credits > * {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin-block: 0;
+	padding-block: 16px;
+	border-top: 1px solid var(--wp--preset--color--line);
+}
+
+.fernhollow-credits > * > * {
+	min-width: 0;
+	margin-block: 0;
+}
+
+.fernhollow-credits .wp-block-image {
+	flex: none;
+	width: 96px;
+}
+
+.fernhollow-credits .wp-block-image img {
+	width: 96px;
+	height: 96px;
+	border-radius: 6px;
+	object-fit: cover;
+}
+
+.fernhollow-credits p {
+	margin-block: 0;
+}
+
+.fernhollow-credits .has-sm-font-size {
+	line-height: 1.5;
+}
+
+@media (min-width: 560px) {
+	.fernhollow-reading > .fernhollow-credits {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+@media (min-width: 1024px) {
+	.fernhollow-reading {
+		padding-block: 64px 96px;
+	}
+
+	.fernhollow-reading > .fernhollow-credits {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+/* ---------- Page not found ---------- */
+.fernhollow-lost {
+	position: relative;
+	overflow: hidden;
+	overflow: clip;
+	padding-block: 48px 96px;
+}
+
+.fernhollow-lost > * {
+	margin-block: 0;
+}
+
+.fernhollow-lost > .has-lg-font-size {
+	margin-top: 16px;
+}
+
+.fernhollow-lost > .is-style-plain-links {
+	margin-top: 24px;
+}
+
+.is-style-plain-links {
+	padding: 0;
+	list-style: none;
+}
+
+.is-style-plain-links > li {
+	margin: 0;
+}
+
+@media (min-width: 768px) {
+	.fernhollow-lost > * {
+		box-sizing: border-box;
+		width: 50%;
+		max-width: 680px;
+	}
+
+	.fernhollow-lost::after {
+		content: "";
+		position: absolute;
+		right: 0;
+		bottom: -24px;
+		height: 92%;
+		aspect-ratio: 420 / 660;
+		background: url("assets/images/fern.svg#still") center / 100% 100% no-repeat;
+	}
+}
+
+@media (min-width: 1024px) {
+	.fernhollow-lost {
+		padding-block: 128px;
+	}
+}
+
+/* ---------- Movement: things grow and settle, once, then still ----------
+ * assets/js/view.js says when: only for things still off screen when the page opens. */
+@media (prefers-reduced-motion: no-preference) {
+	.fernhollow-waiting.fernhollow-settle img {
+		opacity: 0;
+	}
+
+	.fernhollow-playing.fernhollow-settle img {
+		animation: fernhollow-settle 1000ms cubic-bezier(0.2, 0.6, 0.2, 1) backwards;
+	}
+
+	.fernhollow-waiting > li::before {
+		background: var(--wp--preset--color--linen);
+		scale: 0.7;
+	}
+
+	.fernhollow-playing > li::before {
+		animation: fernhollow-fill 600ms cubic-bezier(0.2, 0.6, 0.2, 1) backwards;
+	}
+
+	.fernhollow-playing > li:nth-child(2)::before {
+		animation-delay: 220ms;
+	}
+
+	.fernhollow-playing > li:nth-child(3)::before {
+		animation-delay: 440ms;
+	}
+
+	.fernhollow-playing > li:nth-child(n + 4)::before {
+		animation-delay: 660ms;
+	}
+
+	.fernhollow-map.fernhollow-waiting .wp-block-image a::after {
+		opacity: 0;
+	}
+
+	.fernhollow-map.fernhollow-playing .wp-block-image a::after {
+		animation: fernhollow-pin 600ms cubic-bezier(0.2, 0.6, 0.2, 1) 350ms backwards;
+	}
+
+	.fernhollow-menu .is-menu-open .wp-block-navigation__responsive-close {
+		animation: fernhollow-panel 300ms var(--fernhollow-ease);
+	}
+}
+
+@keyframes fernhollow-settle {
+	from {
+		opacity: 0;
+		scale: 1.07;
+	}
+}
+
+@keyframes fernhollow-fill {
+	from {
+		background: var(--wp--preset--color--linen);
+		scale: 0.7;
+	}
+}
+
+@keyframes fernhollow-pin {
+	from {
+		opacity: 0;
+		translate: 0 -32px;
+	}
+}
+
+@keyframes fernhollow-panel {
+	from {
+		opacity: 0;
+		translate: 48px 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	::before,
+	::after {
+		transition-duration: 0ms !important;
+		animation-duration: 0ms !important;
+	}
+}
